@@ -58,6 +58,22 @@ With no slicer selected:
 | Noida | 606 |
 | On-site / Remote / Hybrid | 4,065 / 381 / 283 |
 
+## 📊 Dashboard Preview
+### 1. Job Market Overview
+![Job Market Overview](outputs/dashboard/job_market_overview.webp)
+### 2. Salary Analysis
+![Salary Analysis](outputs/dashboard/salary_analysis.webp)
+### 3. Skills Analysis
+![Skills Analysis](outputs/dashboard/skills_analysis.webp)
+### Dashboard Highlights
+- **5K** Data Analyst Job Postings
+- **9.98 LPA** Average Salary
+- **6.75 LPA** Median Salary
+- **11.14%** Salary Disclosure Rate
+- City-wise Data Analyst Job Distribution
+- Salary Comparison by Experience Level
+- Skill Demand Analysis (Power BI, Excel, SQL, Tableau & Python)
+The dashboard provides an interactive overview of India's Data Analyst job market, highlighting job trends, salary insights, and in-demand technical skills.
 ## 6. Save
 1. Save the report as `powerbi/job_market_intelligence.pbix`.
 2. Save a screenshot as `outputs/dashboard/dashboard_overview.png`.

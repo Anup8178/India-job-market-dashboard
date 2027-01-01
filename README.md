@@ -60,13 +60,13 @@ With no slicer selected:
 
 ## 📊 Dashboard Preview
 ### 1. Job Market Overview
-![Job Market Overview](./outputs/dashboard/job_market_overview.webp)
+![Job Market Overview](./outputs/dashboard/job_market_overview.png)
 
 ### 2. Salary Analysis
-![Salary Analysis](./outputs/dashboard/salary_analysis.webp)
+![Salary Analysis](./outputs/dashboard/salary_analysis.png)
 
 ### 3. Skills Analysis
-![Skills Analysis](./outputs/dashboard/skills_analysis.webp)
+![Skills Analysis](./outputs/dashboard/skills_analysis.png)
 
 ### Dashboard Highlights
 - **5K** Data Analyst Job Postings

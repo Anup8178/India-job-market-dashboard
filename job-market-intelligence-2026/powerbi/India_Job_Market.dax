@@ -1,0 +1,48 @@
+// Job Market Intelligence 2026: all dashboard measures.
+// How to use: open DAX query view in Power BI Desktop, paste this whole file,
+// click Run to check the numbers, then click "Update model with changes".
+// Needs two tables: jobs (jobs_clean.csv) and job_skills (job_skills.csv),
+// related on job_id with cross-filter direction Both.
+
+DEFINE
+    MEASURE jobs[Total Postings] =
+        COUNTROWS ( jobs )
+
+    MEASURE jobs[DA Postings] =
+        CALCULATE ( COUNTROWS ( jobs ), jobs[is_da] = TRUE () )
+
+    MEASURE jobs[DA Share %] =
+        DIVIDE ( [DA Postings], [Total Postings] )
+
+    MEASURE jobs[Salary Disclosure %] =
+        DIVIDE ( CALCULATE ( [DA Postings], jobs[salary_listed] = TRUE () ), [DA Postings] )
+
+    MEASURE jobs[Valid Salary Postings] =
+        CALCULATE ( COUNT ( jobs[salary_mid_lpa] ), jobs[is_da] = TRUE () )
+
+    MEASURE jobs[Median Salary LPA] =
+        CALCULATE ( MEDIAN ( jobs[salary_mid_lpa] ), jobs[is_da] = TRUE () )
+
+    MEASURE jobs[Fresher Share %] =
+        DIVIDE ( CALCULATE ( [DA Postings], jobs[experience_level] = "Fresher" ), [DA Postings] )
+
+    MEASURE jobs[Skill Postings] =
+        CALCULATE ( DISTINCTCOUNT ( job_skills[job_id] ), jobs[is_da] = TRUE () )
+
+    // Share of all Data Analyst postings, including those that name no listed skill.
+    MEASURE jobs[Skill Share %] =
+        DIVIDE ( [Skill Postings], CALCULATE ( [DA Postings], REMOVEFILTERS ( job_skills[skill] ) ) )
+
+// Expected: 23201, 4729, 0.2038, 0.1114, 522, 6.75, 0.1133, 658, 0.1391
+EVALUATE
+ROW (
+    "Total Postings", [Total Postings],
+    "DA Postings", [DA Postings],
+    "DA Share", [DA Share %],
+    "Salary Disclosure", [Salary Disclosure %],
+    "Valid Salary Postings", [Valid Salary Postings],
+    "Median Salary LPA", [Median Salary LPA],
+    "Fresher Share", [Fresher Share %],
+    "SQL Postings", CALCULATE ( [Skill Postings], job_skills[skill] = "SQL" ),
+    "SQL Share", CALCULATE ( [Skill Share %], job_skills[skill] = "SQL" )
+)
